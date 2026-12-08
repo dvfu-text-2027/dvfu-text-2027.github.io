@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гармония и алгебра текста 2027 | ДВФУ</title>
+  <meta name="description" content="III Международная научная конференция «Гармония и алгебра текста: филология, семиотика, аналитика». 25–26 января 2027 г. Дальневосточный федеральный университет.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #003087;
+      --primary-dark: #001f5c;
+      --primary-light: #1a4ba8;
+      --accent: #0066cc;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(0, 48, 135, 0.08);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(248, 250, 252, 0.78), rgba(248, 250, 252, 0.78)),url("text.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+   .logo img {
+      height: 44px;
+      width: auto;
+      flex-shrink: 0;
+      transform: translateY(-2px);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: left;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-light);
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    nav a:hover {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    /* ===== Hero ===== */
+    /* ===== Hero (жёстко) ===== */
+    .hero {
+    background: linear-gradient(135deg, #001f5c 0%, #003087 50%, #1a4ba8 100%) !important;
+    color: #ffffff !important;
+    padding: 70px 20px 80px !important;
+    text-align: center !important;
+    position: relative;
+    overflow: hidden;
+    }
+
+    .hero * {
+    color: #ffffff !important;
+    }
+
+    .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(6px);
+    }
+
+    .hero h1 {
+    font-size: clamp(1.7rem, 5vw, 2.55rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    margin: 0 auto 16px !important;
+    max-width: 860px;
+    color: #ffffff !important;
+    background: none !important;          /* убираем синие плашки, если они остались */
+    box-shadow: none !important;
+    padding: 0 !important;
+    }
+
+    .hero .subtitle {
+    font-size: 1.2rem !important;
+    margin-bottom: 32px !important;
+    opacity: 0.95;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    }
+
+    .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 22px;
+    margin-bottom: 36px;
+    }
+
+    .hero-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.98rem;
+    }
+
+    .hero-meta .icon {
+    font-size: 1.15rem;
+    }
+
+    .hero .btn {
+    display: inline-block;
+    background: #ffffff !important;
+    color: #003087 !important;
+    font-weight: 600;
+    padding: 14px 34px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    transition: all 0.25s ease;
+    text-decoration: none;
+    }
+
+    .hero .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    color: #001f5c !important;
+    }
+
+    /* ===== Sections ===== */
+    section {
+      padding: 60px 0;
+    }
+
+    section:nth-child(even) {
+      background: var(--white);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .about-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .about-card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .about-card p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    /* Directions */
+    .directions-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      counter-reset: dir;
+    }
+
+    .direction-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .direction-item:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .direction-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .direction-item p {
+      font-size: 0.98rem;
+      padding-top: 4px;
+    }
+
+    /* How to participate */
+    .steps {
+      display: grid;
+      gap: 20px;
+    }
+
+    .step {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .step h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .step p, .step ul {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    .step ul {
+      margin-top: 8px;
+      padding-left: 18px;
+    }
+
+    .step li {
+      margin-bottom: 4px;
+    }
+
+    .deadline {
+      display: inline-block;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    .email-link {
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    /* Committee */
+    .committee-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .committee-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+    }
+
+    .committee-item strong {
+      color: var(--primary);
+    }
+
+    .committee-item span {
+      color: var(--text-light);
+      font-size: 0.88rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Publication */
+    .pub-box {
+      background: linear-gradient(135deg, #f0f7ff, #e8f0fe);
+      border: 1px solid #c7d7f5;
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .pub-box h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .pub-box p {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .pub-box a {
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: rgba(255,255,255,0.85);
+      padding: 40px 0 30px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #93c5fd;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .footer-logo {
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+
+    .footer-logo img {
+      height: 40px;
+      margin: 0 auto;
+      filter: brightness(0) invert(1);
+    }
+
+    /* ===== Mobile first adjustments ===== */
+    @media (min-width: 640px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .directions-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .committee-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .logo img {
+        height: 56px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .header-inner {
+        padding: 14px 0;
+      }
+
+      nav {
+        gap: 4px;
+      }
+
+      nav a {
+        font-size: 0.95rem;
+        padding: 8px 12px;
+      }
+
+      .hero {
+        padding: 80px 0 90px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .directions-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .committee-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .logo-text {
+        display: none;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+        margin-top: 4px;
+      }
+
+      nav a {
+        font-size: 0.82rem;
+        padding: 5px 8px;
+      }
+
+      .hero {
+        padding: 40px 0 50px;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <!-- Замените src на путь к вашему логотипу -->
+        <img src="ru.png" alt="ДВФУ">
+        <div class="logo-text">
+          Дальневосточный<br>федеральный университет
+          <span>Восточный институт</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#about">О конференции</a>
+        <a href="#directions">Направления</a>
+        <a href="#participate">Участие</a>
+        <a href="#committee">Оргкомитет</a>
+        <a href="#publication">Публикация</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">III Международная научная конференция</div>
+
+    <h1>Гармония и алгебра текста:<br>филология, семиотика, аналитика</h1>
+
+    <p class="subtitle">Дальневосточный федеральный университет</p>
+
+    <div class="hero-meta">
+      <span>
+        <span class="icon">📅</span>
+        25–26 января 2027 г.
+      </span>
+      <span>
+        <span class="icon">🌐</span>
+        Дистанционный формат
+      </span>
+      <span>
+        <span class="icon">🗣️</span>
+        Русский · English
+      </span>
+    </div>
+
+    <a href="#participate" class="btn">Подать заявку</a>
+  </div>
+</section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">О конференции</h2>
+      
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Цель</h3>
+          <p>Объединить филологов и исследователей социально-гуманитарных областей, всех, кто работает с текстом и над текстом. Обсуждение проблемных вопросов в рамках традиционных и новых междисциплинарных подходов.</p>
+        </div>
+        <div class="about-card">
+          <h3>Площадка</h3>
+          <p>Восточный институт ДВФУ — уникальная площадка, где исследуют русский язык и литературу, языки и литературы Восточной и Юго-Восточной Азии, западноевропейские языки и литературы.</p>
+        </div>
+        <div class="about-card">
+          <h3>Формат</h3>
+          <p>Пленарные доклады — 25 минут<br>
+          Секционные доклады — 15 минут<br>
+          Рабочие языки: русский и английский</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directions -->
+  <section id="directions">
+    <div class="container">
+      <h2 class="section-title">Основные направления</h2>
+      
+      <div class="directions-list">
+        <div class="direction-item">
+          <div class="direction-num">1</div>
+          <p>Поэтика художественного текста</p>
+        </div>
+        <div class="direction-item">
+          <div class="direction-num">2</div>
+          <p>Переводческая рецепция художественного текста</p>
+        </div>
+        <div class="direction-item">
+          <div class="direction-num">3</div>
+          <p>Жанры и метажанры классической и современной литературы</p>
+        </div>
+        <div class="direction-item">
+          <div class="direction-num">4</div>
+          <p>Экзистенциальные проблемы русской и зарубежной литературы</p>
+        </div>
+        <div class="direction-item">
+          <div class="direction-num">5</div>
+          <p>Рецепция русской литературы в Китае</p>
+        </div>
+        <div class="direction-item">
+          <div class="direction-num">6</div>
+          <p>Семантика, синтактика и прагматика текста</p>
+        </div>
+        <div class="direction-item">
+          <div class="direction-num">7</div>
+          <p>Семиотический подход к тексту: взаимосвязь текста и интертекста</p>
+        </div>
+        <div class="direction-item">
+          <div class="direction-num">8</div>
+          <p>Сопоставительный анализ текстов в межъязыковом и межкультурном аспектах</p>
+        </div>
+        <div class="direction-item">
+          <div class="direction-num">9</div>
+          <p>Медиатекст современности как отражение глобальных социальных переломов</p>
+        </div>
+        <div class="direction-item">
+          <div class="direction-num">10</div>
+          <p>Цифроцентрический подход к анализу текста: возможности и применение</p>
+        </div>
+        <div class="direction-item">
+          <div class="direction-num">11</div>
+          <p>Лингвокультурные характеристики текста на иностранном языке</p>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:20px; color:var(--text-light); font-size:0.9rem;">
+        Перечень возможных тем перечисленными не ограничивается
+      </p>
+    </div>
+  </section>
+
+  <!-- Participate -->
+  <section id="participate">
+    <div class="container">
+      <h2 class="section-title">Как принять участие</h2>
+      
+      <div class="steps">
+        <div class="step">
+          <h3>1. Подайте заявку и тезисы</h3>
+          <p>Заявки принимаются с 30 ноября по 25 декабря 2026 года. Тезисы — в формате MS Word (до 1000 знаков с пробелами).</p>
+          <p style="margin-top:8px;"><a href="https://disk.360.yandex.ru/i/Dv1oaDj3gc0SOg" target="_blank" rel="noopener noreferrer"><strong>Скачать форму заявки</strong></a></p>
+          <div class="deadline">Окончание приёма: 25 декабря 2026</div>
+        </div>
+
+        <div class="step">
+          <h3>2. Выберите направление и отправьте</h3>
+          <p><strong>Литературоведение</strong><br>
+          Толмачева Агата Андреевна<br>
+          <a href="mailto:tolmacheva.aa@dvfu.ru" class="email-link">tolmacheva.aa@dvfu.ru</a></p>
+          <br>
+          <p><strong>Лингвистика</strong><br>
+          Пивоварова Екатерина Владимировна<br>
+          <a href="mailto:pivovarova.ev@dvfu.ru" class="email-link">pivovarova.ev@dvfu.ru</a></p>
+        </div>
+
+              </div>
+    </div>
+  </section>
+
+  <!-- Committee -->
+  <section id="committee">
+    <div class="container">
+      <h2 class="section-title">Организационный комитет</h2>
+      
+      <div class="committee-grid">
+        <div class="committee-item">
+          <strong>Николаева О.В.</strong>
+          <span>д-р филол. наук, заведующий кафедрой романо-германской филологии — председатель</span>
+        </div>
+        <div class="committee-item">
+          <strong>Модина Г.И.</strong>
+          <span>д-р филол. наук, профессор кафедры романо-германской филологии</span>
+        </div>
+        <div class="committee-item">
+          <strong>Кейдун И.Б.</strong>
+          <span>д-р филос. наук, профессор кафедры китаеведения</span>
+        </div>
+        <div class="committee-item">
+          <strong>Гринцевич М.В.</strong>
+          <span>канд. полит. наук, директор Академического департамента английского языка</span>
+        </div>
+        <div class="committee-item">
+          <strong>Корнилова Л.Е.</strong>
+          <span>канд. филол. наук, профессор кафедры романо-германской филологии</span>
+        </div>
+        <div class="committee-item">
+          <strong>Морева Н.С.</strong>
+          <span>канд. филол. наук, доцент кафедры романо-германской филологии</span>
+        </div>
+        <div class="committee-item">
+          <strong>Пивоварова Е.В.</strong>
+          <span>канд. филол. наук, доцент кафедры романо-германской филологии</span>
+        </div>
+        <div class="committee-item">
+          <strong>Ерёменко А.В.</strong>
+          <span>канд. филол. наук, доцент Академического департамента английского языка</span>
+        </div>
+        <div class="committee-item">
+          <strong>Кохан И.Н.</strong>
+          <span>канд. филол. наук, доцент Академического департамента английского языка</span>
+        </div>
+        <div class="committee-item">
+          <strong>Касьянова Е.С.</strong>
+          <span>канд. филол. наук, доцент Академического департамента английского языка</span>
+        </div>
+        <div class="committee-item">
+          <strong>Колычева В.Б.</strong>
+          <span>канд. филол. наук, доцент Академического департамента английского языка</span>
+        </div>
+        <div class="committee-item">
+          <strong>Титова О.К.</strong>
+          <span>канд. филол. наук, доцент Академического департамента английского языка</span>
+        </div>
+        <div class="committee-item">
+          <strong>Санина К.Г.</strong>
+          <span>канд. филол. наук, профессор кафедры японоведения</span>
+        </div>
+        <div class="committee-item">
+          <strong>Тихоненко В.А.</strong>
+          <span>канд. филол. наук, доцент кафедры корееведения</span>
+        </div>
+        <div class="committee-item">
+          <strong>Гайнутдинова Д.А.</strong>
+          <span>доцент кафедры романо-германской филологии</span>
+        </div>
+        <div class="committee-item">
+          <strong>Быкова К.И.</strong>
+          <span>доцент Академического департамента английского языка</span>
+        </div>
+        <div class="committee-item">
+          <strong>Толмачева А.А.</strong>
+          <span>ассистент кафедры романо-германской филологии</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publication -->
+  <section id="publication">
+    <div class="container">
+      <h2 class="section-title">Публикация</h2>
+      
+      <div class="pub-box">
+        <h3>Дальневосточный филологический журнал</h3>
+        <p>По итогам конференции планируется публикация статей на основе докладов.</p>
+        <p>Журнал индексируется в <strong>РИНЦ</strong>.</p>
+        <p>Статьи принимаются до <strong>15–20 января 2027 г.</strong></p>
+        <p>Публикация <strong>бесплатная</strong>.</p>
+        <p style="margin-top:16px;">
+          Правила оформления: <a href="https://dvphilology.ru/rules" target="_blank">dvphilology.ru/rules</a>
+        </p>
+        <p>Статьи будут опубликованы в первом и втором выпусках тома V</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">
+        <img src="ru.png" alt="ДВФУ">
+      </div>
+      <p><strong>Дальневосточный федеральный университет</strong></p>
+      <p>Восточный институт (Школа)</p>
+      <p style="margin-top:12px;">Кафедра романо-германской филологии<br>
+      Академический департамент английского языка</p>
+      <p style="margin-top:20px; opacity:0.7; font-size:0.85rem;">
+        © 2026–2027 Дальневосточный федеральный университет
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
